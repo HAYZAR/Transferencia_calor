@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El desierto me enseñó termodinámica — Por Prof. Hayzar</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:       #1a0d05;
+    --paper:     #fdf5e4;
+    --cream:     #f3e5c2;
+    --accent:    #c04a12;
+    --gold:      #d49810;
+    --teal:      #1a7a6e;
+    --desert:    #1e0b04;
+    --mid:       #6b4828;
+    --light-mid: #b09070;
+    --sand:      #c49a38;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 19px;
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--desert);
+    color: var(--paper);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .desert-svg {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 62%;
+    pointer-events: none;
+  }
+
+  /* star twinkle */
+  .star { animation: twinkle var(--d, 3s) ease-in-out infinite; }
+  @keyframes twinkle { 0%,100%{opacity:.75} 50%{opacity:.15} }
+
+  /* sun glow pulse */
+  .sun-halo { animation: halo-pulse 5s ease-in-out infinite; }
+  @keyframes halo-pulse { 0%,100%{opacity:.22} 50%{opacity:.40} }
+
+  /* heat shimmer */
+  .shimmer { animation: shimmer-float var(--sd,6s) ease-in-out infinite alternate; }
+  @keyframes shimmer-float {
+    0%   { transform:translateY(0);   opacity:.45; }
+    100% { transform:translateY(-6px); opacity:.10; }
+  }
+
+  /* thermal bars */
+  .thermal-bars {
+    position: absolute;
+    right: 40px; top: 28px;
+    display: flex; gap: 10px; flex-direction: column; align-items: flex-end;
+  }
+  .bar-label { font-family:'Space Mono',monospace; font-size:10px; color:var(--gold); letter-spacing:2px; }
+  .bar-track  { width:110px; height:7px; background:rgba(255,255,255,.12); border-radius:4px; overflow:hidden; }
+  .bar-fill   { height:100%; border-radius:4px; }
+  .b-solar { background:linear-gradient(90deg,#e89010,#f5c030); animation:bs 5s ease-in-out infinite alternate; }
+  .b-dia   { background:linear-gradient(90deg,#c04a12,#e07030); animation:bd 7s ease-in-out infinite alternate; }
+  .b-noche { background:linear-gradient(90deg,#2a5a90,#1a3a70); animation:bn 7s ease-in-out infinite alternate; }
+  @keyframes bs { 0%{width:88%} 50%{width:100%} 100%{width:84%} }
+  @keyframes bd { 0%{width:68%} 50%{width:90%} 100%{width:58%} }
+  @keyframes bn { 0%{width:14%} 50%{width:26%} 100%{width:7%}  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 60px 8vw 70px;
+    max-width: 860px;
+  }
+
+  .tag {
+    font-family:'Space Mono',monospace;
+    font-size:11px; letter-spacing:4px; text-transform:uppercase;
+    color:var(--gold); margin-bottom:24px; display:block;
+  }
+
+  h1 {
+    font-family:'Playfair Display',serif;
+    font-size: clamp(2.4rem,6vw,4.5rem);
+    font-weight:900; line-height:1.05; margin-bottom:28px; color:#fff;
+  }
+  h1 em { color:var(--gold); font-style:italic; }
+
+  .hero-sub {
+    font-size:1.1rem; color:var(--light-mid);
+    max-width:580px; margin-bottom:40px;
+  }
+
+  .byline { display:flex; align-items:center; gap:14px; }
+  .avatar {
+    width:44px; height:44px; border-radius:50%;
+    background:linear-gradient(135deg,var(--gold),var(--accent));
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Playfair Display',serif; font-weight:700; font-size:18px; color:#fff;
+  }
+  .byline-text { font-size:.9rem; color:var(--light-mid); font-family:'Space Mono',monospace; }
+  .byline-text strong { color:#fff; display:block; }
+
+  .scroll-hint {
+    position:absolute; bottom:24px; left:50%; transform:translateX(-50%);
+    display:flex; flex-direction:column; align-items:center; gap:6px;
+    color:var(--light-mid); font-size:.7rem;
+    font-family:'Space Mono',monospace; letter-spacing:2px;
+    animation:bob 2.2s ease-in-out infinite;
+  }
+  .scroll-hint::after { content:'↓'; font-size:1.4rem; color:var(--gold); }
+  @keyframes bob { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(9px)} }
+
+  /* ── ARTICLE ── */
+  .article {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 70px 24px 100px;
+  }
+
+  .drop-cap::first-letter {
+    font-family:'Playfair Display',serif;
+    font-size:5.2em; font-weight:900;
+    float:left; line-height:.82;
+    margin:6px 14px 0 0;
+    color:var(--accent);
+  }
+
+  p { margin-bottom:1.4em; }
+
+  h2 {
+    font-family:'Playfair Display',serif;
+    font-size:1.9rem; font-weight:700;
+    color:var(--desert); margin:2.8em 0 .8em; line-height:1.2;
+  }
+  h2::before {
+    content:''; display:block;
+    width:40px; height:3px;
+    background:var(--gold); margin-bottom:14px;
+  }
+
+  h3 {
+    font-family:'Playfair Display',serif;
+    font-size:1.25rem; font-style:italic;
+    color:var(--teal); margin:2em 0 .6em;
+  }
+
+  /* character table */
+  .char-table {
+    width:100%; border-collapse:collapse;
+    margin:2em 0;
+    font-family:'Space Mono',monospace; font-size:.82rem;
+  }
+  .char-table th {
+    background:var(--desert); color:var(--gold);
+    padding:10px 16px; letter-spacing:2px; text-align:left; font-weight:400;
+  }
+  .char-table td { padding:10px 16px; border-bottom:1px solid #e4d4b0; }
+  .char-table tr:nth-child(even) td { background:var(--cream); }
+
+  /* ── DIALOGUES ── */
+  .dialogue { margin:2em 0; display:flex; flex-direction:column; gap:16px; }
+
+  .speech { display:flex; gap:14px; align-items:flex-start; }
+  .speech.right { flex-direction:row-reverse; }
+
+  .speech-avatar {
+    flex-shrink:0; width:42px; height:42px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Playfair Display',serif; font-weight:700; font-size:16px; color:#fff;
+    box-shadow:0 3px 10px rgba(0,0,0,.2);
+  }
+  .av-tomas  { background:linear-gradient(135deg,#c04a12,#7a2808); }
+  .av-sofia  { background:linear-gradient(135deg,#1a7a6e,#0d5a51); }
+  .av-andres { background:linear-gradient(135deg,#2c3e80,#1a2655); }
+
+  .bubble {
+    padding:14px 20px; border-radius:18px;
+    max-width:85%; font-size:.97rem; line-height:1.65;
+  }
+  .bubble-tomas  { background:#fdf0e2; border:1.5px solid #e8b890; color:#3d1808; border-top-left-radius:4px; }
+  .bubble-sofia  { background:#e8f5f3; border:1.5px solid #a8d8d2; color:#0d3d38; border-top-left-radius:4px; }
+  .bubble-andres { background:#eaecf7; border:1.5px solid #adb5e8; color:#1a1e40; border-top-left-radius:4px; }
+  .speech.right .bubble { border-top-left-radius:18px; border-top-right-radius:4px; }
+
+  .speaker-name {
+    font-family:'Space Mono',monospace;
+    font-size:.72rem; letter-spacing:1px;
+    font-weight:700; margin-bottom:4px; text-transform:uppercase;
+  }
+  .name-tomas  { color:var(--accent); }
+  .name-sofia  { color:var(--teal); }
+  .name-andres { color:#2c3e80; }
+
+  em.thought { font-style:italic; color:var(--mid); font-size:.92rem; }
+
+  /* ── INFO BOXES ── */
+  .eq-box {
+    background:var(--cream);
+    border-left:4px solid var(--gold);
+    padding:20px 28px; margin:2em 0;
+    border-radius:0 12px 12px 0;
+    font-family:'Space Mono',monospace; font-size:.95rem;
+  }
+  .eq-title { font-size:.7rem; letter-spacing:3px; text-transform:uppercase; color:var(--gold); margin-bottom:10px; }
+  .eq-big { font-size:1.4rem; color:var(--desert); font-weight:700; margin:6px 0; }
+  .eq-note { font-size:.78rem; color:var(--mid); margin-top:8px; font-family:'Source Serif 4',serif; font-style:italic; line-height:1.75; }
+
+  /* fun box */
+  .fun-box {
+    border:2px dashed var(--accent);
+    padding:20px 26px; border-radius:14px;
+    margin:2em 0; background:#fff8f4;
+  }
+  .fun-title { font-family:'Space Mono',monospace; font-size:.7rem; letter-spacing:3px; color:var(--accent); text-transform:uppercase; margin-bottom:8px; }
+  .fun-box p { margin:0; font-size:.95rem; color:#5a1a0a; }
+
+  /* insight */
+  .insight {
+    background:var(--desert); color:var(--paper);
+    padding:28px 32px; border-radius:16px;
+    margin:2.5em 0; position:relative; overflow:hidden;
+  }
+  .insight::before { content:'🔥'; position:absolute; top:16px; right:20px; font-size:2.5rem; opacity:.3; }
+  .insight p { margin:0; color:var(--cream); }
+  .insight strong { color:var(--gold); }
+
+  /* diagram / act-scene */
+  .act-scene {
+    width:100%; margin:1.8em 0;
+    border-radius:12px; overflow:hidden;
+    background:var(--cream);
+    display:block;
+  }
+
+  /* separator */
+  .sep {
+    display:flex; align-items:center; gap:16px;
+    margin:3em 0; color:var(--light-mid);
+  }
+  .sep::before, .sep::after {
+    content:''; flex:1; height:1px; background:var(--light-mid);
+  }
+  .sep span { font-size:1.4rem; }
+
+  /* ── QUESTIONS ── */
+  .questions {
+    background:var(--desert);
+    color:var(--paper);
+    padding:50px 8vw 60px;
+    margin-top:60px;
+  }
+  .questions h2 {
+    font-family:'Playfair Display',serif;
+    font-size:2rem; color:var(--gold); margin-bottom:8px;
+  }
+  .questions h2::before { background:var(--accent); }
+  .questions > p { color:var(--light-mid); margin-bottom:32px; font-size:.95rem; }
+
+  .q-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(300px,1fr));
+    gap:20px; max-width:900px;
+  }
+  .q-card {
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:14px; padding:22px;
+    transition:background .2s, transform .2s; cursor:default;
+    display:flex; flex-direction:column; gap:0;
+  }
+  .q-card:hover { background:rgba(255,255,255,.12); transform:translateY(-3px); }
+  .q-num { font-family:'Space Mono',monospace; font-size:.65rem; letter-spacing:3px; color:var(--gold); margin-bottom:10px; }
+  .q-card p { color:var(--cream); font-size:.92rem; line-height:1.6; margin:0; flex:1; }
+  .q-tag {
+    display:inline-block; margin-top:12px;
+    font-family:'Space Mono',monospace; font-size:.62rem;
+    letter-spacing:2px; padding:3px 10px; border-radius:20px; text-transform:uppercase;
+  }
+  .tag-calculo   { background:#1a1e40; color:#9ba8f0; }
+  .tag-concepto  { background:#1a3a2e; color:#7de8c8; }
+  .tag-mixto     { background:#3a1a2e; color:#f0a8d0; }
+  .tag-reflexion { background:#3a2e08; color:#f0d070; }
+  .tag-contexto  { background:#3d1508; color:#f0a890; }
+
+  /* ── FOOTER ── */
+  footer {
+    background:#100800;
+    padding:40px 8vw;
+    display:flex; justify-content:space-between;
+    align-items:center; flex-wrap:wrap; gap:20px;
+    color:var(--mid); font-family:'Space Mono',monospace;
+    font-size:.72rem; letter-spacing:1px;
+  }
+  .footer-brand { font-family:'Playfair Display',serif; font-size:1.2rem; color:var(--gold); font-style:italic; }
+  .footer-quote { font-family:'Playfair Display',serif; font-style:italic; color:var(--gold); font-size:1rem; margin-top:8px; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width:600px) {
+    body { font-size:17px; }
+    .article { padding:50px 18px 70px; }
+    .bubble { max-width:93%; }
+    .eq-big { font-size:1.1rem; }
+    .thermal-bars { right:14px; top:14px; }
+    .q-grid { grid-template-columns:1fr; }
+    footer { flex-direction:column; text-align:center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════ HERO ════════════ -->
+<header class="hero">
+
+  <!-- Desert sky SVG -->
+  <svg class="desert-svg" viewBox="0 0 1200 420" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <radialGradient id="skyG" cx="78%" cy="18%" r="70%">
+        <stop offset="0%" stop-color="#240e06"/>
+        <stop offset="55%" stop-color="#0e0602"/>
+        <stop offset="100%" stop-color="#080400"/>
+      </radialGradient>
+      <radialGradient id="sunG" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#f5c030" stop-opacity=".55"/>
+        <stop offset="100%" stop-color="#e89010" stop-opacity="0"/>
+      </radialGradient>
+      <filter id="glow"><feGaussianBlur stdDeviation="10"/></filter>
+    </defs>
+
+    <!-- Sky -->
+    <rect width="1200" height="420" fill="url(#skyG)"/>
+
+    <!-- Stars -->
+    <circle class="star" style="--d:3.2s" cx="55"  cy="28"  r="1.6" fill="#fff" opacity=".8"/>
+    <circle class="star" style="--d:4.1s" cx="148" cy="52"  r="1.0" fill="#fff" opacity=".7"/>
+    <circle class="star" style="--d:2.8s" cx="218" cy="17"  r="2.0" fill="#fff9e4" opacity=".8"/>
+    <circle class="star" style="--d:5.0s" cx="308" cy="38"  r="1.2" fill="#fff" opacity=".7"/>
+    <circle class="star" style="--d:3.6s" cx="388" cy="21"  r="1.8" fill="#fff" opacity=".8"/>
+    <circle class="star" style="--d:4.5s" cx="468" cy="58"  r="1.0" fill="#ffe8c0" opacity=".6"/>
+    <circle class="star" style="--d:2.5s" cx="538" cy="33"  r="1.4" fill="#fff" opacity=".8"/>
+    <circle class="star" style="--d:6.0s" cx="628" cy="14"  r="1.0" fill="#fff" opacity=".7"/>
+    <circle class="star" style="--d:3.9s" cx="688" cy="48"  r="2.2" fill="#fff9e4" opacity=".75"/>
+    <circle class="star" style="--d:4.7s" cx="758" cy="27"  r="1.0" fill="#fff" opacity=".8"/>
+    <circle class="star" style="--d:3.3s" cx="108" cy="88"  r="1.2" fill="#fff" opacity=".7"/>
+    <circle class="star" style="--d:5.5s" cx="348" cy="72"  r="1.0" fill="#ffe0a0" opacity=".6"/>
+    <circle class="star" style="--d:2.9s" cx="588" cy="78"  r="1.6" fill="#fff" opacity=".8"/>
+    <circle class="star" style="--d:4.2s" cx="828" cy="40"  r="1.8" fill="#fff" opacity=".7"/>
+
+    <!-- Sun outer halo -->
+    <circle class="sun-halo" cx="900" cy="72" r="110" fill="url(#sunG)" filter="url(#glow)"/>
+    <!-- Sun mid glow -->
+    <circle cx="900" cy="72" r="60" fill="#e89010" opacity=".16" filter="url(#glow)"/>
+    <!-- Sun body -->
+    <circle cx="900" cy="72" r="40" fill="#f5c030"/>
+    <!-- Sun highlight -->
+    <circle cx="889" cy="61" r="13" fill="#fff9d0" opacity=".45"/>
+
+    <!-- Sun rays -->
+    <g transform="translate(900,72)" stroke="#f5c030" stroke-width="1.8" opacity=".35">
+      <line x1="0" y1="-56" x2="0"  y2="-72"/>
+      <line x1="40" y1="-40" x2="51" y2="-51"/>
+      <line x1="56" y1="0"  x2="72" y2="0"/>
+      <line x1="40" y1="40" x2="51" y2="51"/>
+      <line x1="0"  y1="56" x2="0"  y2="72"/>
+      <line x1="-40" y1="40" x2="-51" y2="51"/>
+      <line x1="-56" y1="0" x2="-72" y2="0"/>
+      <line x1="-40" y1="-40" x2="-51" y2="-51"/>
+    </g>
+
+    <!-- Heat shimmer lines above dunes -->
+    <path class="shimmer" style="--sd:5s"
+      d="M0,290 Q80,284 160,291 Q240,298 320,290 Q400,282 480,290 Q560,298 640,290 Q720,282 800,290 Q880,298 960,290 Q1040,282 1120,290 Q1160,294 1200,290"
+      fill="none" stroke="#f5c030" stroke-width="1.2" opacity=".38"/>
+    <path class="shimmer" style="--sd:7s"
+      d="M0,304 Q100,297 200,305 Q300,313 400,305 Q500,297 600,305 Q700,313 800,305 Q900,297 1000,305 Q1100,313 1200,305"
+      fill="none" stroke="#e89010" stroke-width="1.0" opacity=".28"/>
+    <path class="shimmer" style="--sd:4s"
+      d="M0,276 Q120,269 240,277 Q360,285 480,276 Q600,267 720,276 Q840,285 960,276 Q1080,267 1200,276"
+      fill="none" stroke="#f0d080" stroke-width=".8" opacity=".22"/>
+
+    <!-- Dunes back -->
+    <path d="M0,368 C120,332 260,382 400,354 C540,326 680,378 820,348 C960,318 1080,372 1200,342 L1200,420 L0,420 Z"
+      fill="#3a2208" opacity=".85"/>
+    <!-- Dunes front -->
+    <path d="M0,390 C100,368 230,400 370,378 C510,356 640,400 780,374 C920,348 1040,392 1200,366 L1200,420 L0,420 Z"
+      fill="#281405"/>
+
+    <!-- Cactus 1 -->
+    <g transform="translate(195,325)" fill="#1c1008">
+      <rect x="-5" y="-72" width="10" height="82" rx="5"/>
+      <rect x="-22" y="-57" width="17" height="9"  rx="4"/>
+      <rect x="-22" y="-57" width="9"  height="28" rx="4"/>
+      <rect x="9"   y="-46" width="15" height="8"  rx="4"/>
+      <rect x="17"  y="-46" width="9"  height="22" rx="4"/>
+    </g>
+    <!-- Cactus 2 (smaller) -->
+    <g transform="translate(400,348)" fill="#1c1008">
+      <rect x="-4" y="-52" width="8" height="60" rx="4"/>
+      <rect x="-19" y="-40" width="16" height="7" rx="3"/>
+      <rect x="-19" y="-40" width="7"  height="22" rx="3"/>
+    </g>
+    <!-- Cactus 3 (tiny, far right) -->
+    <g transform="translate(1050,355)" fill="#1c1008" opacity=".6">
+      <rect x="-3" y="-38" width="6" height="44" rx="3"/>
+      <rect x="-14" y="-28" width="12" height="5" rx="2"/>
+      <rect x="-14" y="-28" width="5" height="16" rx="2"/>
+    </g>
+  </svg>
+
+  <!-- Thermal bars -->
+  <div class="thermal-bars">
+    <div>
+      <div class="bar-label">RADIACIÓN SOLAR</div>
+      <div class="bar-track"><div class="bar-fill b-solar"></div></div>
+    </div>
+    <div>
+      <div class="bar-label">TEMP. DIURNA</div>
+      <div class="bar-track"><div class="bar-fill b-dia"></div></div>
+    </div>
+    <div>
+      <div class="bar-label">TEMP. NOCTURNA</div>
+      <div class="bar-track"><div class="bar-fill b-noche"></div></div>
+    </div>
+  </div>
+
+  <!-- Hero text -->
+  <div class="hero-content">
+    <span class="tag">🌵 CALOR · TRANSFERENCIA · EQUILIBRIO TÉRMICO</span>
+    <h1>El desierto me <em>enseñó</em><br>termodinámica</h1>
+    <p class="hero-sub">Una travesía donde el calor no se mide en grados, sino en supervivencia.</p>
+    <div class="byline">
+      <div class="avatar">H</div>
+      <div class="byline-text">
+        <strong>Prof. Hayzar</strong>
+        IED Los Rosales · Barranquilla, Colombia
+      </div>
+    </div>
+  </div>
+
+  <span class="scroll-hint">DESCIENDE</span>
+</header>
+
+<!-- ════════════ ARTICLE ════════════ -->
+<article class="article">
+
+<p class="drop-cap">Era un lunes de agosto cuando el profesor escribió en la pizarra, con esa letra que parecía vibrar con entusiasmo: <em>"Tarea: pasen 24 horas en el desierto. No lleven termostatos. Lleven observación. Quiero que sientan cómo el calor los persigue, los abandona y se transforma. La termodinámica no se lee, se vive."</em></p>
+
+<p>El silencio duró exactamente tres segundos. Luego, Tomás levantó la mano.</p>
+
+<table class="char-table">
+  <tr><th>Personaje</th><th>Perfil</th></tr>
+  <tr><td>🧑‍🎓 <strong>Tomás</strong></td><td>El entusiasta descolocado</td></tr>
+  <tr><td>👩‍🔬 <strong>Sofía</strong></td><td>La metódica</td></tr>
+  <tr><td>🧠 <strong>Andrés</strong></td><td>El intuitivo</td></tr>
+</table>
+
+<div class="dialogue">
+  <div class="speech">
+    <div class="speech-avatar av-tomas">T</div>
+    <div class="bubble bubble-tomas">
+      <div class="speaker-name name-tomas">Tomás</div>
+      Profe… ¿si me siento bajo un cactus, el cactus me da sombra o me irradia más calor?
+    </div>
+  </div>
+  <div class="speech right">
+    <div class="speech-avatar av-sofia">S</div>
+    <div class="bubble bubble-sofia">
+      <div class="speaker-name name-sofia">Sofía</div>
+      Tomás, el cactus no <em>da</em> calor. Solo refleja y emite radiación infrarroja como cualquier objeto a temperatura ambiente. Pero si no traes agua, la termodinámica te va a deshidratar.
+    </div>
+  </div>
+  <div class="speech">
+    <div class="speech-avatar av-andres">A</div>
+    <div class="bubble bubble-andres">
+      <div class="speaker-name name-andres">Andrés</div>
+      En realidad, todo a nuestro alrededor irradia. Incluso la arena. Incluso nosotros. Solo que a distintas frecuencias.
+    </div>
+  </div>
+</div>
+
+<p>Y así, con mochilas, botellas térmicas y un mapa desgastado, los tres partieron hacia el <strong>Observatorio Térmico del Desierto de la Sal</strong>, una antigua estación de investigación abandonada que, según decían, aún guardaba los secretos de la energía solar y el control pasivo del clima.</p>
+
+<div class="sep"><span>⬥</span></div>
+
+<!-- ══ ACT 1: RADIACIÓN ══ -->
+<h2>⬥ Primer acto: El primer rayo — donde la radiación lo domina</h2>
+
+<!-- Radiation diagram -->
+<svg class="act-scene" viewBox="0 0 700 165" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="a1" markerWidth="8" markerHeight="6" refX="6" refY="3" orient="auto">
+      <polygon points="0 0,8 3,0 6" fill="#c04a12"/>
+    </marker>
+  </defs>
+  <rect width="700" height="165" fill="#fef0d0"/>
+  <!-- Sun -->
+  <circle cx="88" cy="82" r="36" fill="#f5c030" opacity=".9"/>
+  <circle cx="88" cy="82" r="46" fill="#f5c030" opacity=".13"/>
+  <g stroke="#e89010" stroke-width="2" opacity=".65">
+    <line x1="88" y1="32" x2="88" y2="20"/>   <line x1="114" y1="56" x2="124" y2="46"/>
+    <line x1="138" y1="82" x2="150" y2="82"/>  <line x1="114" y1="108" x2="124" y2="118"/>
+    <line x1="88" y1="132" x2="88" y2="144"/>  <line x1="62" y1="108" x2="52" y2="118"/>
+    <line x1="38" y1="82"  x2="26" y2="82"/>   <line x1="62" y1="56"  x2="52" y2="46"/>
+  </g>
+  <!-- Wave bands -->
+  <path d="M148,55 L340,55" stroke="#9050e0" stroke-width="2.2" stroke-dasharray="8,5" marker-end="url(#a1)"/>
+  <text x="198" y="48" font-family="'Space Mono',monospace" font-size="10" fill="#6b4828" letter-spacing="1">UV — ONDA CORTA</text>
+  <path d="M148,72 L340,72" stroke="#f5c030" stroke-width="2.5" stroke-dasharray="8,5" marker-end="url(#a1)"/>
+  <text x="198" y="65" font-family="'Space Mono',monospace" font-size="10" fill="#6b4828" letter-spacing="1">LUZ VISIBLE</text>
+  <path d="M148,92 L340,92" stroke="#c04a12" stroke-width="2.0" stroke-dasharray="8,5" marker-end="url(#a1)"/>
+  <text x="198" y="108" font-family="'Space Mono',monospace" font-size="10" fill="#6b4828" letter-spacing="1">INFRARROJO — ONDA LARGA</text>
+  <!-- Earth surface -->
+  <rect x="370" y="125" width="290" height="30" fill="#c49a38" rx="4"/>
+  <text x="515" y="144" font-family="'Space Mono',monospace" font-size="9" fill="#1a0d05" text-anchor="middle" letter-spacing="1">SUPERFICIE TERRESTRE</text>
+  <!-- Reirradiation arrows -->
+  <path d="M410,123 L410,92" stroke="#c04a12" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#a1)" opacity=".7"/>
+  <path d="M460,123 L460,92" stroke="#c04a12" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#a1)" opacity=".7"/>
+  <path d="M510,123 L510,92" stroke="#c04a12" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#a1)" opacity=".7"/>
+  <path d="M560,123 L560,92" stroke="#c04a12" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#a1)" opacity=".7"/>
+  <text x="485" y="84" font-family="'Space Mono',monospace" font-size="9" fill="#c04a12" text-anchor="middle" letter-spacing="1">REIRRADIA IR</text>
+</svg>
+
+<p>El sol del mediodía caía como un martillo. La arena brillaba. Tomás se quitó la chaqueta y la usó como sombrero.</p>
+
+<div class="dialogue">
+  <div class="speech right">
+    <div class="speech-avatar av-sofia">S</div>
+    <div class="bubble bubble-sofia">
+      <div class="speaker-name name-sofia">Sofía</div>
+      Esto es radiación pura, Tomás. Ondas electromagnéticas viajando por el vacío. Arriba de la atmósfera llegan <strong>1.4 kW/m²</strong>. Aquí, menos, pero suficiente para freír un huevo… si supiéramos dónde ponerlo.
+    </div>
+  </div>
+  <div class="speech">
+    <div class="speech-avatar av-andres">A</div>
+    <div class="bubble bubble-andres">
+      <div class="speaker-name name-andres">Andrés</div>
+      El Sol está a 6,000 °C, pero no nos calienta por estar caliente. Nos calienta por ser <em>enorme</em>. Emite tanta energía que, aunque solo nos llega una parte en mil millones, sigue siendo 1.4 kilojoules por segundo en cada metro cuadrado perpendicular.
+    </div>
+  </div>
+  <div class="speech right">
+    <div class="speech-avatar av-tomas">T</div>
+    <div class="bubble bubble-tomas">
+      <div class="speaker-name name-tomas">Tomás</div>
+      ¿Y por qué la arena quema pero la madera de aquel poste viejo no?
+    </div>
+  </div>
+  <div class="speech">
+    <div class="speech-avatar av-sofia">S</div>
+    <div class="bubble bubble-sofia">
+      <div class="speaker-name name-sofia">Sofía</div>
+      Conducción vs. radiación. La arena absorbe bien la radiación solar, pero es mala conductora. El poste de madera también es mal conductor, y su textura porosa atrapa aire. <strong>El aire es un pésimo conductor.</strong> Por eso lo puedes tocar.
+    </div>
+  </div>
+  <div class="speech right">
+    <div class="speech-avatar av-tomas">T</div>
+    <div class="bubble bubble-tomas">
+      <div class="speaker-name name-tomas">Tomás</div>
+      <em class="thought">*desenvuelve una manta de supervivencia plateada y la enrolla alrededor de su cantimplora*</em>
+    </div>
+  </div>
+  <div class="speech">
+    <div class="speech-avatar av-sofia">S</div>
+    <div class="bubble bubble-sofia">
+      <div class="speaker-name name-sofia">Sofía</div>
+      Correcto. El aluminio refleja la radiación infrarroja. Reduces la absorción neta. No es magia, es física de superficies.
+    </div>
+  </div>
+</div>
+
+<div class="eq-box">
+  <div class="eq-title">💡 Para recordar: Emisión y Absorción</div>
+  <div class="eq-big">f<sub>máx</sub> ∝ T</div>
+  <div class="eq-note">
+    Todo objeto a T &gt; 0 K emite radiación electromagnética continuamente.<br>
+    • Sol caliente (~6 000 K) → ondas cortas (visible, UV)<br>
+    • Tierra fría (~300 K) → ondas largas (infrarrojo)<br>
+    • <strong>Buen absorbedor = Buen emisor</strong> (principio de Kirchhoff)
+  </div>
+</div>
+
+<div class="sep"><span>⬥</span></div>
+
+<!-- ══ ACT 2: CONVECCIÓN ══ -->
+<h2>⬥ Segundo acto: El viento que respira — la convección en acción</h2>
+
+<!-- Convection diagram -->
+<svg class="act-scene" viewBox="0 0 700 185" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="a2u" markerWidth="8" markerHeight="6" refX="6" refY="3" orient="auto">
+      <polygon points="0 0,8 3,0 6" fill="#c04a12"/>
+    </marker>
+    <marker id="a2d" markerWidth="8" markerHeight="6" refX="6" refY="3" orient="auto">
+      <polygon points="0 0,8 3,0 6" fill="#1a7a6e"/>
+    </marker>
+  </defs>
+  <rect width="700" height="185" fill="#fef0d0"/>
+  <!-- Ground -->
+  <rect x="0" y="162" width="400" height="23" fill="#c49a38" opacity=".6"/>
+  <!-- Campfire -->
+  <ellipse cx="195" cy="162" rx="28" ry="8" fill="#8b5520" opacity=".6"/>
+  <path d="M178,162 Q183,136,195,124 Q207,136,202,162 Z" fill="#e07010" opacity=".9"/>
+  <path d="M183,162 Q186,142,195,132 Q202,142,199,162 Z" fill="#f5c030" opacity=".85"/>
+  <path d="M188,162 Q190,147,195,140 Q200,147,198,162 Z" fill="#fff9c0" opacity=".5"/>
+  <!-- Rising hot air -->
+  <path d="M195,121 Q197,92,193,62 Q190,32,195,8"  stroke="#c04a12" stroke-width="2" fill="none" stroke-dasharray="7,5" marker-end="url(#a2u)" opacity=".7"/>
+  <path d="M206,121 Q210,92,207,65 Q203,35,208,8"  stroke="#c04a12" stroke-width="1.5" fill="none" stroke-dasharray="7,5" marker-end="url(#a2u)" opacity=".55"/>
+  <path d="M184,121 Q180,92,183,65 Q187,35,182,8"  stroke="#c04a12" stroke-width="1.5" fill="none" stroke-dasharray="7,5" marker-end="url(#a2u)" opacity=".55"/>
+  <!-- Descending cool air -->
+  <path d="M105,8 Q110,52,122,95 Q135,136,158,162"  stroke="#1a7a6e" stroke-width="1.8" fill="none" stroke-dasharray="7,5" marker-end="url(#a2d)"/>
+  <path d="M285,8 Q278,52,268,95 Q255,136,232,162"  stroke="#1a7a6e" stroke-width="1.8" fill="none" stroke-dasharray="7,5" marker-end="url(#a2d)"/>
+  <!-- Labels -->
+  <text x="55"  y="85" font-family="'Space Mono',monospace" font-size="9" fill="#1a7a6e" transform="rotate(-18,55,85)">AIRE FRÍO BAJA</text>
+  <text x="133" y="58" font-family="'Space Mono',monospace" font-size="9" fill="#c04a12">AIRE CALIENTE</text>
+  <text x="138" y="70" font-family="'Space Mono',monospace" font-size="9" fill="#c04a12">ASCIENDE</text>
+  <!-- Right-side summary -->
+  <text x="385" y="48" font-family="'Source Serif 4',serif" font-size="13" fill="#c04a12">Fluido caliente</text>
+  <text x="385" y="63" font-family="'Space Mono',monospace" font-size="9" fill="#6b4828">→ menos denso → ↑ sube</text>
+  <text x="385" y="92" font-family="'Source Serif 4',serif" font-size="13" fill="#1a7a6e">Fluido frío</text>
+  <text x="385" y="107" font-family="'Space Mono',monospace" font-size="9" fill="#6b4828">→ más denso → ↓ baja</text>
+  <text x="385" y="136" font-family="'Space Mono',monospace" font-size="9" fill="#d49810">↺ CORRIENTES DE CONVECCIÓN</text>
+  <rect x="380" y="150" width="290" height="28" fill="#1a7a6e" opacity=".08" rx="6"/>
+  <text x="525" y="169" font-family="'Space Mono',monospace" font-size="8" fill="#1a7a6e" text-anchor="middle">REDISTRIBUCIÓN DE ENERGÍA TÉRMICA</text>
+</svg>
+
+<p>Mediodía. El calor se volvía opresivo. De pronto, una ráfaga fresca bajó desde las montañas lejanas. Tomás suspiró como si le devolvieran el alma.</p>
+
+<div class="dialogue">
+  <div class="speech">
+    <div class="speech-avatar av-andres">A</div>
+    <div class="bubble bubble-andres">
+      <div class="speaker-name name-andres">Andrés</div>
+      ¿Sientes eso? <strong>Convección.</strong> El aire sobre la arena se calienta, se expande, se vuelve menos denso y sube. El aire más fresco y denso de las alturas ocupa su lugar. Corrientes naturales. El fluido se mueve y arrastra energía consigo.
+    </div>
+  </div>
+  <div class="speech right">
+    <div class="speech-avatar av-tomas">T</div>
+    <div class="bubble bubble-tomas">
+      <div class="speaker-name name-tomas">Tomás</div>
+      ¿Y por qué el humo de la fogata sube en línea recta y luego se detiene?
+    </div>
+  </div>
+  <div class="speech">
+    <div class="speech-avatar av-sofia">S</div>
+    <div class="bubble bubble-sofia">
+      <div class="speaker-name name-sofia">Sofía</div>
+      Porque al subir, la presión atmosférica disminuye. El aire se expande. Las moléculas chocan con otras que se alejan, pierden rapidez promedio… y se enfrían. Cuando su densidad iguala la del entorno, deja de subir. Equilibrio.
+    </div>
+  </div>
+  <div class="speech">
+    <div class="speech-avatar av-andres">A</div>
+    <div class="bubble bubble-andres">
+      <div class="speaker-name name-andres">Andrés</div>
+      Es lo mismo que cuando soplas con los labios fruncidos. El aire se expande al salir y sientes frío. Si exhalas con la boca abierta, no se expande tanto y sale tibio.
+    </div>
+  </div>
+  <div class="speech right">
+    <div class="speech-avatar av-tomas">T</div>
+    <div class="bubble bubble-tomas">
+      <div class="speaker-name name-tomas">Tomás</div>
+      <em class="thought">*sopla sobre su té caliente*</em>
+    </div>
+  </div>
+  <div class="speech">
+    <div class="speech-avatar av-sofia">S</div>
+    <div class="bubble bubble-sofia">
+      <div class="speaker-name name-sofia">Sofía</div>
+      Fuerzas convección. Aceleras el intercambio térmico con el aire. La tasa de enfriamiento aumenta. Si hubiera viento real, sería el mismo principio: <em>"helarnos por el viento"</em> es solo <strong>convección forzada</strong>.
+    </div>
+  </div>
+</div>
+
+<div class="eq-box">
+  <div class="eq-title">🔥 Para recordar: Convección</div>
+  <div class="eq-big">ΔT → Δρ → Movimiento</div>
+  <div class="eq-note">
+    Transferencia de calor por movimiento real del fluido:<br>
+    • Fluido caliente → menos denso → ↑ sube<br>
+    • Fluido frío → más denso → ↓ baja<br>
+    • Forma corrientes que mezclan y redistribuyen energía térmica<br>
+    <strong>Convección forzada</strong>: viento o ventiladores — la misma física, acelerada artificialmente.
+  </div>
+</div>
+
+<div class="sep"><span>⬥</span></div>
+
+<!-- ══ ACT 3: NEWTON COOLING ══ -->
+<h2>⬥ Tercer acto: La noche que congela — la ley de Newton y el enfriamiento radiativo</h2>
+
+<!-- Night / cooling diagram -->
+<svg class="act-scene" viewBox="0 0 700 185" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="nightBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a0c18"/>
+      <stop offset="100%" stop-color="#180a04"/>
+    </linearGradient>
+    <marker id="a3" markerWidth="8" markerHeight="6" refX="6" refY="3" orient="auto">
+      <polygon points="0 0,8 3,0 6" fill="#c04a12" opacity=".7"/>
+    </marker>
+  </defs>
+  <rect width="700" height="185" fill="url(#nightBg)"/>
+  <!-- Stars -->
+  <circle cx="48"  cy="28"  r="1.5" fill="#fff" opacity=".8"/>
+  <circle cx="128" cy="14"  r="1.0" fill="#fff" opacity=".6"/>
+  <circle cx="218" cy="38"  r="2.0" fill="#ffe8c0" opacity=".75"/>
+  <circle cx="348" cy="19"  r="1.2" fill="#fff" opacity=".8"/>
+  <circle cx="478" cy="33"  r="1.8" fill="#fff" opacity=".6"/>
+  <circle cx="598" cy="11"  r="1.0" fill="#fff" opacity=".7"/>
+  <circle cx="658" cy="44"  r="1.4" fill="#ffe8c0" opacity=".65"/>
+  <!-- Moon crescent -->
+  <circle cx="625" cy="48" r="28" fill="#e0d09a" opacity=".9"/>
+  <circle cx="640" cy="40" r="28" fill="#0a0c18"/>
+  <!-- Ground -->
+  <rect x="0" y="145" width="700" height="40" fill="#1a0e04"/>
+  <!-- Earth IR emissions upward -->
+  <path d="M  70,143 L  70,100" stroke="#c04a12" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#a3)" opacity=".6"/>
+  <path d="M 140,143 L 142,100" stroke="#c04a12" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#a3)" opacity=".6"/>
+  <path d="M 210,143 L 208,100" stroke="#c04a12" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#a3)" opacity=".6"/>
+  <path d="M 280,143 L 280,100" stroke="#c04a12" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#a3)" opacity=".6"/>
+  <text x="175" y="95"  font-family="'Space Mono',monospace" font-size="8" fill="#c04a12" text-anchor="middle">T TIERRA → ESPACIO (~2.7 K)</text>
+  <!-- Cooling curve -->
+  <path d="M 400,25 Q 432,34, 476,58 Q 535,94, 588,124 Q 630,146, 680,152"
+    stroke="#d49810" stroke-width="2.8" fill="none"/>
+  <text x="404" y="20"  font-family="'Space Mono',monospace" font-size="8" fill="#d49810">ENFRIAMIENTO EXPONENCIAL</text>
+  <text x="404" y="31"  font-family="'Space Mono',monospace" font-size="8" fill="#b09070">dT/dt ∝ ΔT</text>
+  <!-- Annotations on curve -->
+  <circle cx="420" cy="28"  r="4" fill="#d49810"/>
+  <circle cx="680" cy="152" r="4" fill="#d49810"/>
+  <text x="406"  cy="50"  font-family="'Space Mono',monospace" font-size="7" fill="#b09070" x="392" y="47">ΔT GRANDE → RÁPIDO</text>
+  <text x="590"  cy="168" font-family="'Space Mono',monospace" font-size="7" fill="#b09070" x="590" y="168">ΔT PEQUEÑO → LENTO</text>
+</svg>
+
+<p>El sol se hundió. En minutos, el desierto cambió de piel. El aire se volvió cortante. Tomás tiritaba.</p>
+
+<div class="dialogue">
+  <div class="speech right">
+    <div class="speech-avatar av-tomas">T</div>
+    <div class="bubble bubble-tomas">
+      <div class="speaker-name name-tomas">Tomás</div>
+      ¡Hace horas el suelo quemaba y ahora parece hielo! ¿Dónde se fue el calor?
+    </div>
+  </div>
+  <div class="speech">
+    <div class="speech-avatar av-andres">A</div>
+    <div class="bubble bubble-andres">
+      <div class="speaker-name name-andres">Andrés</div>
+      No se fue. La Tierra lo <em>irradió</em> al espacio. El espacio exterior está a ~2.7 K. Sin nubes que reflejen la radiación de vuelta, el suelo es un <strong>emisor neto</strong>. Pierde más de lo que gana.
+    </div>
+  </div>
+  <div class="speech">
+    <div class="speech-avatar av-sofia">S</div>
+    <div class="bubble bubble-sofia">
+      <div class="speaker-name name-sofia">Sofía</div>
+      Y mira las rocas versus la arena. Las rocas siguen tibias porque son mejores conductoras: reciben calor del subsuelo más profundo. La arena es aislante. Atrapa aire, pero no conduce calor desde abajo. Es un radiador puro. Por eso la escarcha se forma sobre el césped o la paja, pero no sobre el concreto.
+    </div>
+  </div>
+  <div class="speech right">
+    <div class="speech-avatar av-tomas">T</div>
+    <div class="bubble bubble-tomas">
+      <div class="speaker-name name-tomas">Tomás</div>
+      ¿Y por qué mi té se enfrió rapidísimo al principio y ahora casi no cambia?
+    </div>
+  </div>
+  <div class="speech">
+    <div class="speech-avatar av-sofia">S</div>
+    <div class="bubble bubble-sofia">
+      <div class="speaker-name name-sofia">Sofía</div>
+      <strong>Ley de Newton del enfriamiento.</strong> La tasa de enfriamiento es proporcional a la diferencia de temperatura. Cuando el té estaba a 80 °C y el aire a 15 °C, ΔT era grande → enfriamiento rápido. Ahora que está a 20 °C, ΔT es pequeño → proceso lentísimo. No es lineal. Es exponencial.
+    </div>
+  </div>
+</div>
+
+<div class="eq-box">
+  <div class="eq-title">❄️ Ley de Newton del Enfriamiento</div>
+  <div class="eq-big">dQ/dt ∝ ΔT</div>
+  <div class="eq-note">
+    Tasa de enfriamiento ∝ (T<sub>objeto</sub> − T<sub>entorno</sub>)<br>
+    • Aplica para enfriamiento <strong>y</strong> calentamiento<br>
+    • Cuanto mayor la diferencia, más rápido el cambio<br>
+    • El proceso es <strong>exponencial</strong>, no lineal<br>
+    ⚠️ El aislamiento no detiene el calor. Solo frena su paso.
+  </div>
+</div>
+
+<div class="fun-box">
+  <div class="fun-title">🧪 El Termo — escudo térmico de tres capas</div>
+  <p>Andrés sacó una botella de vidrio de doble pared, plateada por dentro, con tapón de corcho. <strong>Vacío entre paredes</strong> → cero conducción y convección. <strong>Superficies plateadas</strong> → reflejan la radiación infrarroja. <strong>Tapón de corcho</strong> → mal conductor. Tres mecanismos bloqueados. No es un invento mágico: es un escudo térmico diseñado con física deliberada.</p>
+</div>
+
+<div class="sep"><span>⬥</span></div>
+
+<!-- ══ ACT 4: GREENHOUSE ══ -->
+<h2>⬥ Cuarto acto: El domo de cristal — el efecto invernadero y la energía solar</h2>
+
+<!-- Greenhouse diagram -->
+<svg class="act-scene" viewBox="0 0 700 205" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="a4g" markerWidth="8" markerHeight="6" refX="6" refY="3" orient="auto">
+      <polygon points="0 0,8 3,0 6" fill="#d49810"/>
+    </marker>
+    <marker id="a4r" markerWidth="8" markerHeight="6" refX="6" refY="3" orient="auto">
+      <polygon points="0 0,8 3,0 6" fill="#c04a12"/>
+    </marker>
+  </defs>
+  <rect width="700" height="205" fill="#e8f2e8"/>
+  <!-- Dome shape -->
+  <path d="M140,178 Q140,58 262,46 Q340,40 378,46 Q500,58 500,178 Z"
+    fill="rgba(180,230,220,0.25)" stroke="#1a7a6e" stroke-width="2.2"/>
+  <!-- Ground inside dome -->
+  <rect x="140" y="176" width="360" height="22" fill="#8b6628" rx="3"/>
+  <!-- Solar rays entering (short wave) -->
+  <path d="M38,18  L218,100" stroke="#d49810" stroke-width="2.4" marker-end="url(#a4g)"/>
+  <path d="M62,8   L254,104" stroke="#f5c030" stroke-width="2.0" marker-end="url(#a4g)"/>
+  <path d="M18,36  L196,108" stroke="#d49810" stroke-width="1.6" marker-end="url(#a4g)"/>
+  <text x="28" y="72" font-family="'Space Mono',monospace" font-size="8" fill="#d49810" transform="rotate(-28,28,72)">ONDA CORTA</text>
+  <text x="28" y="82" font-family="'Space Mono',monospace" font-size="8" fill="#d49810" transform="rotate(-28,28,82)">ENTRA ✓</text>
+  <!-- IR trying to escape -->
+  <path d="M278,173 L278,112" stroke="#c04a12" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#a4r)" opacity=".7"/>
+  <path d="M320,173 L320,112" stroke="#c04a12" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#a4r)" opacity=".7"/>
+  <path d="M362,173 L362,112" stroke="#c04a12" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#a4r)" opacity=".7"/>
+  <!-- Block bar -->
+  <rect x="258" y="106" width="122" height="8" fill="#c04a12" opacity=".55" rx="2"/>
+  <text x="319" y="102" font-family="'Space Mono',monospace" font-size="8" fill="#c04a12" text-anchor="middle">ONDA LARGA BLOQUEADA ✗</text>
+  <!-- Labels right -->
+  <text x="530" y="54" font-family="'Space Mono',monospace" font-size="9" fill="#1a7a6e">VIDRIO / ATMÓSFERA:</text>
+  <text x="530" y="66" font-family="'Space Mono',monospace" font-size="9" fill="#1a7a6e">VÁLVULA TÉRMICA</text>
+  <text x="530" y="95"  font-family="'Source Serif 4',serif"   font-size="12" fill="#6b4828">Deja entrar</text>
+  <text x="530" y="109" font-family="'Space Mono',monospace" font-size="9" fill="#d49810">luz visible →</text>
+  <text x="530" y="133" font-family="'Source Serif 4',serif"   font-size="12" fill="#6b4828">Bloquea salida</text>
+  <text x="530" y="147" font-family="'Space Mono',monospace" font-size="9" fill="#c04a12">infrarrojo ✗</text>
+  <text x="530" y="172" font-family="'Space Mono',monospace" font-size="8" fill="#6b4828">→ CALOR ATRAPADO DENTRO</text>
+</svg>
+
+<p>Llegaron al observatorio. Un domo de vidrio semi-roto cubría una estructura metálica oscura. Al entrar, el aire era sorprendentemente cálido.</p>
+
+<div class="dialogue">
+  <div class="speech right">
+    <div class="speech-avatar av-tomas">T</div>
+    <div class="bubble bubble-tomas">
+      <div class="speaker-name name-tomas">Tomás</div>
+      ¿Cómo está tan caliente aquí si afuera está a 10 °C?
+    </div>
+  </div>
+  <div class="speech">
+    <div class="speech-avatar av-sofia">S</div>
+    <div class="bubble bubble-sofia">
+      <div class="speaker-name name-sofia">Sofía</div>
+      <strong>Efecto invernadero.</strong> El vidrio es transparente a la radiación solar de onda corta (visible). La atraviesa, calienta las superficies interiores. Estas, al estar relativamente frías, reirradian en infrarrojo de onda larga. El vidrio es opaco a esas ondas largas. La energía entra, se absorbe, se reirradia… y queda atrapada.
+    </div>
+  </div>
+  <div class="speech">
+    <div class="speech-avatar av-andres">A</div>
+    <div class="bubble bubble-andres">
+      <div class="speaker-name name-andres">Andrés</div>
+      Y el vidrio también frena la convección. El aire caliente de adentro no se mezcla con el frío de afuera. En la Tierra, los gases de invernadero —vapor de agua, CO₂— hacen lo mismo. Sin ellos, estaríamos a −18 °C. Con exceso, nos cocinamos.
+    </div>
+  </div>
+  <div class="speech right">
+    <div class="speech-avatar av-tomas">T</div>
+    <div class="bubble bubble-tomas">
+      <div class="speaker-name name-tomas">Tomás</div>
+      ¿Y por qué el colector solar es negro y opaco?
+    </div>
+  </div>
+  <div class="speech">
+    <div class="speech-avatar av-sofia">S</div>
+    <div class="bubble bubble-sofia">
+      <div class="speaker-name name-sofia">Sofía</div>
+      Porque en el infrarrojo, la textura mate y el color oscuro maximizan la absorción. Y como buen absorbedor, es buen emisor… pero en un sistema bien diseñado, el calor se transfiere al agua o al aire antes de escapar. La física no es decoración. <strong>Es el diseño.</strong>
+    </div>
+  </div>
+</div>
+
+<div class="eq-box">
+  <div class="eq-title">🌞 Energía Solar y Efecto Invernadero</div>
+  <div class="eq-big">E = 1.4 kW/m²</div>
+  <div class="eq-note">
+    Constante solar: 1 400 J/m²·s en la parte superior de la atmósfera.<br>
+    • Vidrio / Atmósfera actúan como <strong>válvula de retención</strong>:<br>
+    &nbsp;&nbsp;→ Permite entrada de onda corta (visible, UV)<br>
+    &nbsp;&nbsp;→ Bloquea salida de onda larga (infrarrojo)<br>
+    • Sin efecto invernadero natural: Tierra a −18 °C<br>
+    • <strong>Sistemas pasivos</strong>: conducción, convección y radiación naturales<br>
+    • <strong>Sistemas activos</strong>: requieren bombas o ventiladores externos
+  </div>
+</div>
+
+<div class="sep"><span>⬥</span></div>
+
+<!-- ══ EPILOGUE ══ -->
+<h2>📜 Epílogo: El informe que Tomás escribió esa noche</h2>
+
+<p>Esa madrugada, junto a una fogata controlada, los tres revisaron sus notas. Sofía tenía gráficos de ΔT vs. tiempo. Andrés había dibujado corrientes de convección en la arena. Tomás escribió esto:</p>
+
+<div class="dialogue">
+  <div class="speech">
+    <div class="speech-avatar av-tomas">T</div>
+    <div class="bubble bubble-tomas">
+      <div class="speaker-name name-tomas">Tomás — fragmento de su informe</div>
+      "Hoy entendí que el calor no 'entra' ni 'sale'. Solo se <em>mueve</em>. Como el miedo antes de una caída, que se transforma en alerta, luego en calma. La energía no se pierde, solo cambia de forma y de dueño. Quizás la termodinámica también aplica a las personas. Pregunten a un físico."
+    </div>
+  </div>
+  <div class="speech right">
+    <div class="speech-avatar av-andres">A</div>
+    <div class="bubble bubble-andres">
+      <div class="speaker-name name-andres">Andrés</div>
+      <em class="thought">*pausa larga*</em> No está mal, Tomás.
+    </div>
+  </div>
+  <div class="speech">
+    <div class="speech-avatar av-sofia">S</div>
+    <div class="bubble bubble-sofia">
+      <div class="speaker-name name-sofia">Sofía</div>
+      <em class="thought">*guarda la libreta, sonríe*</em> Eso va en la conclusión. Y sí: las emociones no siguen la ley de Newton del enfriamiento… pero la metáfora tiene equilibrio térmico.
+    </div>
+  </div>
+</div>
+
+<div class="insight">
+  <p><strong>🎯 La gran lección del día:</strong><br><br>
+  La transferencia de calor no es un capítulo de libro. Es el latido del planeta. Conócela, y el mundo dejará de ser un misterio térmico para convertirse en un sistema que puedes leer, predecir y respetar. <strong>La física no te da todas las respuestas: te enseña a formular las preguntas correctas.</strong></p>
+</div>
+
+</article>
+
+<!-- ════════════ QUESTIONS ════════════ -->
+<section class="questions">
+  <h2>¿Entendiste la travesía?</h2>
+  <p>Responde estas preguntas para verificar que la termodinámica se quedó contigo, no solo la arena en las botas.</p>
+
+  <div class="q-grid">
+
+    <div class="q-card">
+      <div class="q-num">PREGUNTA 01</div>
+      <p>Un panel solar de 2.5 m² recibe radiación perpendicular con la constante solar (1.4 kW/m²) durante 3 horas. ¿Cuánta energía total recibe en megajoules (MJ)?</p>
+      <span class="q-tag tag-calculo">🧮 Cálculo</span>
+    </div>
+
+    <div class="q-card">
+      <div class="q-num">PREGUNTA 02</div>
+      <p>¿Por qué una cuchara de metal sumergida en sopa caliente quema la mano más rápido que una de madera, aunque ambas estén a la misma temperatura? Usa los conceptos de conducción y estructura atómica.</p>
+      <span class="q-tag tag-concepto">💡 Concepto</span>
+    </div>
+
+    <div class="q-card">
+      <div class="q-num">PREGUNTA 03</div>
+      <p>Tomás dice: <em>"En la noche, el frío entra a la tienda"</em>. Sofía responde: <em>"El calor sale de la tienda"</em>. ¿Quién tiene razón desde la física? Explica usando radiación neta y equilibrio térmico.</p>
+      <span class="q-tag tag-concepto">💡 Concepto</span>
+    </div>
+
+    <div class="q-card">
+      <div class="q-num">PREGUNTA 04</div>
+      <p>Una taza de café a 85 °C se enfría a 25 °C en una habitación a 20 °C. Si la tasa inicial de enfriamiento es 5 °C/min, ¿cuál sería la tasa aproximada cuando el café alcance 30 °C? Justifica con la Ley de Newton del enfriamiento.</p>
+      <span class="q-tag tag-mixto">🧮+💡 Mixto</span>
+    </div>
+
+    <div class="q-card">
+      <div class="q-num">PREGUNTA 05</div>
+      <p>¿Por qué en el desierto se forman mantos de escarcha sobre la paja o el césped, pero no sobre las rocas o el asfalto, aunque la temperatura del aire sea la misma para todos?</p>
+      <span class="q-tag tag-reflexion">🤔 Reflexión</span>
+    </div>
+
+    <div class="q-card">
+      <div class="q-num">PREGUNTA 06</div>
+      <p>Un diseñador quiere construir un invernadero pasivo en zona árida. ¿Debe usar vidrio transparente, plástico translúcido o malla reflectante? Justifica usando los principios de transmisión de onda corta y bloqueo de onda larga.</p>
+      <span class="q-tag tag-contexto">🏗️ Contexto</span>
+    </div>
+
+    <div class="q-card">
+      <div class="q-num">PREGUNTA 07</div>
+      <p>Si un termo reduce la transferencia de calor en un 95 % respecto a un recipiente abierto, y una bebida pierde 100 J/min en condiciones normales, ¿cuánta energía perderá por minuto dentro del termo? ¿Qué mecanismos físicos están siendo inhibidos?</p>
+      <span class="q-tag tag-calculo">🧮 Cálculo</span>
+    </div>
+
+    <div class="q-card">
+      <div class="q-num">PREGUNTA 08</div>
+      <p>Andrés afirma: <em>"Los buenos absorbedores son buenos emisores por necesidad termodinámica"</em>. ¿Qué pasaría con el equilibrio climático de la Tierra si un material absorbiera toda la radiación solar pero no emitiera nada de vuelta al espacio? Argumenta desde la conservación de energía y el equilibrio térmico.</p>
+      <span class="q-tag tag-reflexion">🌍 Reflexión abierta</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════ FOOTER ════════════ -->
+<footer>
+  <div>
+    <div class="footer-brand">Física con propósito</div>
+    <div style="margin-top:6px">medium.com/@hayzar · github.com/hayzar · Barranquilla, Colombia</div>
+  </div>
+  <div style="text-align:right">
+    <div>Transferencia de Calor · Termodinámica Clásica · Nivel Secundaria / Universidad</div>
+    <div class="footer-quote">«La energía no se crea ni se destruye, solo se transforma… y a veces, se cuenta como historia.» — Prof. Hayzar 🌵🔥❄️</div>
+  </div>
+</footer>
+
+</body>
+</html>
